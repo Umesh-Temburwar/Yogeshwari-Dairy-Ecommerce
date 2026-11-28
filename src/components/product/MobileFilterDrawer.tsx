@@ -44,16 +44,16 @@ export const MobileFilterDrawer: React.FC<MobileFilterDrawerProps> = ({
   return (
     <>
       {/* Mobile Sticky Floating Filter & Sort Bar (Blinkit Style) */}
-      <div className="md:hidden fixed bottom-14 left-3 right-3 z-30 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl shadow-float py-2 px-3 flex items-center justify-around">
+      <div className="md:hidden fixed bottom-14 left-3 right-3 z-30 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl shadow-float p-1.5 flex items-center justify-around">
         <button
           type="button"
           onClick={() => {
             triggerHaptic('light');
             setIsSortOpen(true);
           }}
-          className="flex-1 flex items-center justify-center gap-1.5 py-1.5 text-xs font-bold text-slate-800 border-r border-slate-200 cursor-pointer"
+          className="flex-1 min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 text-xs font-bold text-slate-800 border-r border-slate-200 cursor-pointer"
         >
-          <ArrowUpDown className="w-3.5 h-3.5 text-emerald-700" />
+          <ArrowUpDown className="w-4 h-4 text-emerald-700" />
           <span>Sort</span>
         </button>
 
@@ -63,12 +63,12 @@ export const MobileFilterDrawer: React.FC<MobileFilterDrawerProps> = ({
             triggerHaptic('light');
             setIsOpen(true);
           }}
-          className="flex-1 flex items-center justify-center gap-1.5 py-1.5 text-xs font-bold text-slate-800 cursor-pointer relative"
+          className="flex-1 min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 text-xs font-bold text-slate-800 cursor-pointer relative"
         >
-          <SlidersHorizontal className="w-3.5 h-3.5 text-emerald-700" />
+          <SlidersHorizontal className="w-4 h-4 text-emerald-700" />
           <span>Filter</span>
           {activeFilterCount > 0 && (
-            <span className="w-4 h-4 rounded-full bg-emerald-700 text-white text-[10px] font-black flex items-center justify-center leading-none">
+            <span className="w-4.5 h-4.5 rounded-full bg-emerald-700 text-white text-[10px] font-black flex items-center justify-center leading-none">
               {activeFilterCount}
             </span>
           )}
@@ -84,9 +84,10 @@ export const MobileFilterDrawer: React.FC<MobileFilterDrawerProps> = ({
               <button
                 type="button"
                 onClick={() => setIsSortOpen(false)}
-                className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="w-11 h-11 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:text-slate-800 cursor-pointer"
+                aria-label="Close sort dialog"
               >
-                <X className="w-4 h-4" />
+                <X className="w-5 h-5" />
               </button>
             </div>
             <div className="py-2 space-y-1">
@@ -137,9 +138,10 @@ export const MobileFilterDrawer: React.FC<MobileFilterDrawerProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-700 cursor-pointer"
+                  className="w-11 h-11 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:text-slate-800 cursor-pointer"
+                  aria-label="Close filters dialog"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-5 h-5" />
                 </button>
               </div>
             </div>
@@ -157,7 +159,7 @@ export const MobileFilterDrawer: React.FC<MobileFilterDrawerProps> = ({
                     key={t.key}
                     type="button"
                     onClick={() => setActiveTab(t.key as any)}
-                    className={`w-full py-3 px-3 text-left transition-colors cursor-pointer border-b border-slate-100 ${
+                    className={`w-full min-h-[44px] py-3 px-3 text-left transition-colors cursor-pointer border-b border-slate-100 flex items-center ${
                       activeTab === t.key
                         ? 'bg-white text-emerald-700 font-bold border-l-4 border-l-emerald-600'
                         : 'text-slate-700'
@@ -190,7 +192,7 @@ export const MobileFilterDrawer: React.FC<MobileFilterDrawerProps> = ({
                         return (
                           <label
                             key={b.name}
-                            className="flex items-center justify-between p-2.5 rounded-xl border border-slate-100 cursor-pointer hover:bg-slate-50"
+                            className="flex items-center justify-between min-h-[44px] p-2.5 rounded-xl border border-slate-100 cursor-pointer hover:bg-slate-50"
                           >
                             <span className="font-medium text-slate-800">{b.name}</span>
                             <input
