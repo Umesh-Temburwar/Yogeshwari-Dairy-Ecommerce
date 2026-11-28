@@ -18,6 +18,7 @@ import { DELIVERY_ETA_TEXT } from '@/constants/delivery';
 import { ProfileDropdown } from './ProfileDropdown';
 import { SearchAutoSuggest } from './SearchAutoSuggest';
 import { BlinkitTrendingTags } from '../search/BlinkitTrendingTags';
+import { useSearchHistoryStore } from '@/store/searchHistoryStore';
 
 interface NavbarProps {
   searchQuery: string;
@@ -328,7 +329,12 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Blinkit Quick Trending Dairy Chips */}
         <div className="pt-0.5">
-          <BlinkitTrendingTags onSelectTag={(tag) => onSearchChange(tag)} />
+          <BlinkitTrendingTags
+            onSelectTag={(tag) => {
+              useSearchHistoryStore.getState().addSearch(tag);
+              onSearchChange(tag);
+            }}
+          />
         </div>
       </div>
     </header>
