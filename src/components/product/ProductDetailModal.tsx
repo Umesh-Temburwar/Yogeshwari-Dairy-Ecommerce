@@ -16,8 +16,6 @@ import { DELIVERY_ETA_TEXT } from '@/constants/delivery';
 import { useStoreStatusStore } from '@/store/storeStatusStore';
 import { PureAssuredBadge } from './PureAssuredBadge';
 import { ProductSpecificationsTable } from './ProductSpecificationsTable';
-import { ProductRatingsBreakdown } from './ProductRatingsBreakdown';
-import { ProductReviewsList } from './ProductReviewsList';
 import { FrequentlyBoughtTogether } from './FrequentlyBoughtTogether';
 import { shareProductOnWhatsApp } from '@/utils/whatsapp';
 
@@ -163,15 +161,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
               )}
             </div>
 
-            {/* Ratings & Pure Assured */}
+            {/* Purity Guarantee Seal */}
             <div className="flex items-center gap-2">
-              <div className="inline-flex items-center gap-0.5 bg-[#0C831F] text-white text-xs font-bold px-2 py-0.5 rounded-md">
-                <span>{product.rating ? product.rating.toFixed(1) : '4.6'}</span>
-                <span>★</span>
-              </div>
-              <span className="text-xs text-slate-500 font-medium">
-                {product.ratingCount || 128} Ratings &amp; 32 Reviews
-              </span>
               <PureAssuredBadge />
             </div>
 
@@ -245,22 +236,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
               <ProductSpecificationsTable product={product} />
             </div>
 
-            {/* Customer Ratings Breakdown */}
-            <div className="pt-2">
-              <ProductRatingsBreakdown
-                rating={product.rating || 4.7}
-                ratingCount={product.ratingCount || 142}
-              />
-            </div>
-
             {/* Frequently Bought Together Bundle */}
             <div className="pt-2">
               <FrequentlyBoughtTogether currentProduct={product} />
-            </div>
-
-            {/* Customer Reviews List */}
-            <div className="pt-2">
-              <ProductReviewsList productName={product.name} />
             </div>
           </div>
         </div>
