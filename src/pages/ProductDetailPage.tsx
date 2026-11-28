@@ -28,6 +28,7 @@ import { FrequentlyBoughtTogether } from '@/components/product/FrequentlyBoughtT
 import { ProductCard } from '@/components/product/ProductCard';
 import { BlinkitDairyNutritionTable } from '@/components/product/BlinkitDairyNutritionTable';
 import { BlinkitShelfLifeAccordion } from '@/components/product/BlinkitShelfLifeAccordion';
+import { FarmSourceTransparency } from '@/components/product/FarmSourceTransparency';
 
 export const ProductDetailPage: React.FC = () => {
   const { productId } = useParams<{ productId: string }>();
@@ -418,8 +419,9 @@ export const ProductDetailPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Blinkit Shelf Life & Nutrition Highlights */}
+              {/* Blinkit Shelf Life, Nutrition Highlights & Source Transparency */}
               <div className="pt-2 space-y-3">
+                <FarmSourceTransparency />
                 <BlinkitShelfLifeAccordion
                   shelfLife={product.shelfLife}
                   storageInfo={product.storageInfo}
