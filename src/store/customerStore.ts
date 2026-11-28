@@ -1,4 +1,4 @@
-import { DeliveryAddress, PaymentMethod } from '@/types/ecommerce';
+import { DeliveryAddress, PaymentMethod, DeliveryPreference } from '@/types/ecommerce';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
@@ -49,6 +49,7 @@ interface CustomerStore {
   selectedAddressId: string;
   selectedPaymentMethod: PaymentMethod;
   deliveryNotes: string;
+  deliveryPreference: DeliveryPreference;
   activeOrderIds: string[];
 
   setCustomerProfile: (name: string, phone: string) => void;
@@ -59,6 +60,7 @@ interface CustomerStore {
   deleteAddress: (id: string) => void;
   setSelectedPaymentMethod: (method: PaymentMethod) => void;
   setDeliveryNotes: (notes: string) => void;
+  setDeliveryPreference: (preference: DeliveryPreference) => void;
   addActiveOrderId: (orderId: string) => void;
   removeActiveOrderId: (orderId: string) => void;
 
@@ -80,6 +82,7 @@ export const useCustomerStore = create<CustomerStore>()(
       selectedAddressId: '',
       selectedPaymentMethod: 'cod',
       deliveryNotes: '',
+      deliveryPreference: 'hand_over_in_person',
       activeOrderIds: [],
 
       setCustomerProfile: (name, phone) => {
@@ -182,6 +185,7 @@ export const useCustomerStore = create<CustomerStore>()(
       setSelectedPaymentMethod: (method) => set({ selectedPaymentMethod: method }),
 
       setDeliveryNotes: (notes) => set({ deliveryNotes: notes }),
+      setDeliveryPreference: (pref) => set({ deliveryPreference: pref }),
 
       addActiveOrderId: (orderId) =>
         set((state) => ({

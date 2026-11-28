@@ -107,6 +107,12 @@ export interface DeliveryAddress {
 
 export type PaymentMethod = 'cod' | 'upi_doorstep';
 
+export type DeliveryPreference =
+  | 'leave_at_door'
+  | 'call_before_delivery'
+  | 'dont_ring_bell'
+  | 'hand_over_in_person';
+
 export type OrderStatus =
   | 'pending'
   | 'confirmed'
