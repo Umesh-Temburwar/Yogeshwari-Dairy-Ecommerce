@@ -42,7 +42,6 @@ export const HomePage: React.FC<HomePageProps> = ({ searchQuery, onClearSearch }
   // Faceted Filtering & Sorting State
   const [facets, setFacets] = useState<FilterFacets>({
     priceRange: [0, 2000],
-    minRating: null,
     minDiscount: null,
     selectedBrands: [],
     inStockOnly: true,
@@ -54,7 +53,6 @@ export const HomePage: React.FC<HomePageProps> = ({ searchQuery, onClearSearch }
   const resetFacets = useCallback(() => {
     setFacets({
       priceRange: [0, 2000],
-      minRating: null,
       minDiscount: null,
       selectedBrands: [],
       inStockOnly: true,
@@ -314,7 +312,11 @@ export const HomePage: React.FC<HomePageProps> = ({ searchQuery, onClearSearch }
     // 8. Sorting
     switch (sortOption) {
       case 'popularity':
-        list.sort((a, b) => (b.ratingCount || 0) - (a.ratingCount || 0));
+        list.sort(
+          (a, b) =>
+            ((b.isBestseller ? 2 : 0) + (b.isFreshToday ? 1 : 0)) -
+            ((a.isBestseller ? 2 : 0) + (a.isFreshToday ? 1 : 0))
+        );
         break;
       case 'price_asc':
         list.sort((a, b) => a.price - b.price);
@@ -383,7 +385,6 @@ export const HomePage: React.FC<HomePageProps> = ({ searchQuery, onClearSearch }
     !searchQuery.trim() &&
     selectedBrand === 'All' &&
     facets.selectedBrands.length === 0 &&
-    facets.minRating === null &&
     facets.minDiscount === null &&
     facets.priceRange[0] === 0 &&
     facets.priceRange[1] === 2000;
