@@ -13,6 +13,7 @@ import { BlinkitColdChainBadge } from './BlinkitColdChainBadge';
 import { BlinkitDiscountRibbon } from './BlinkitDiscountRibbon';
 import { AuthenticFreshnessTag } from './AuthenticFreshnessTag';
 import { FarmerDirectBadge } from './FarmerDirectBadge';
+import { OptimizedImage } from '@/components/common/OptimizedImage';
 
 export interface ProductCardProps {
   product: Product;
@@ -132,14 +133,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
           ) : null
         )}
 
-        <img
+        <OptimizedImage
           src={product.imageUrl}
           alt={product.name}
-          loading="lazy"
           width={180}
           height={180}
-          className={`w-full h-full object-contain group-hover:scale-105 transition-transform duration-300 ${!product.inStock ? 'grayscale opacity-50' : ''
-            }`}
+          className={`w-full h-full object-contain group-hover:scale-105 transition-transform duration-300 ${
+            !product.inStock ? 'grayscale opacity-50' : ''
+          }`}
         />
 
         {/* Out of Stock Greyscale Overlay */}
