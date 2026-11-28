@@ -77,7 +77,14 @@ export const ActiveFilterChips: React.FC<ActiveFilterChipsProps> = ({
   if (chips.length === 0) return null;
 
   return (
-    <div className="flex items-center gap-2 flex-wrap py-2">
+    <div
+      role="region"
+      aria-label="Active product filters"
+      className="flex items-center gap-2 flex-wrap py-2"
+    >
+      <span className="sr-only" aria-live="polite">
+        {chips.length} filter{chips.length === 1 ? '' : 's'} active
+      </span>
       <span className="text-[11px] font-bold text-slate-500 uppercase">
         Active Filters:
       </span>
@@ -107,6 +114,7 @@ export const ActiveFilterChips: React.FC<ActiveFilterChipsProps> = ({
           triggerHaptic('light');
           onResetFacets();
         }}
+        aria-label="Clear all active filters"
         className="text-xs font-bold text-rose-600 hover:underline ml-1 cursor-pointer"
       >
         Clear All
