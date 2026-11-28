@@ -24,7 +24,7 @@ export const CategoryProductRail: React.FC<CategoryProductRailProps> = React.mem
     return (
       <section
         id={`category-section-${group.slug}`}
-        className="bg-white rounded-2xl border border-slate-100 p-2.5 sm:p-4 shadow-2xs"
+        className="bg-white rounded-2xl border border-slate-100 p-2.5 sm:p-4 shadow-2xs [content-visibility:auto] [contain-intrinsic-size:auto_260px]"
       >
         {/* Rail Header: Category Name + Marathi + Count + See all > */}
         <div className="flex items-center justify-between mb-2 sm:mb-3 px-1">
