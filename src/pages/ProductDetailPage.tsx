@@ -24,8 +24,6 @@ import { shareProductOnWhatsApp } from '@/utils/whatsapp';
 import { DELIVERY_ETA_TEXT } from '@/constants/delivery';
 import { PureAssuredBadge } from '@/components/product/PureAssuredBadge';
 import { ProductSpecificationsTable } from '@/components/product/ProductSpecificationsTable';
-import { ProductRatingsBreakdown } from '@/components/product/ProductRatingsBreakdown';
-import { ProductReviewsList } from '@/components/product/ProductReviewsList';
 import { FrequentlyBoughtTogether } from '@/components/product/FrequentlyBoughtTogether';
 import { ProductCard } from '@/components/product/ProductCard';
 import { BlinkitDairyNutritionTable } from '@/components/product/BlinkitDairyNutritionTable';
@@ -351,15 +349,8 @@ export const ProductDetailPage: React.FC = () => {
                 )}
               </div>
 
-              {/* Ratings & Trust Badges */}
+              {/* Purity Guarantee Badge */}
               <div className="flex items-center gap-2.5 flex-wrap">
-                <div className="inline-flex items-center gap-1 bg-[#0C831F] text-white text-xs font-bold px-2 py-0.5 rounded-md leading-none shadow-2xs">
-                  <span>{product.rating ? product.rating.toFixed(1) : '4.6'}</span>
-                  <span>★</span>
-                </div>
-                <span className="text-xs text-slate-500 font-medium">
-                  {product.ratingCount || 142} Ratings &amp; 38 Reviews
-                </span>
                 <PureAssuredBadge />
               </div>
 
@@ -442,22 +433,9 @@ export const ProductDetailPage: React.FC = () => {
                 <ProductSpecificationsTable product={product} />
               </div>
 
-              {/* Customer Ratings Breakdown */}
-              <div className="pt-2">
-                <ProductRatingsBreakdown
-                  rating={product.rating || 4.7}
-                  ratingCount={product.ratingCount || 142}
-                />
-              </div>
-
               {/* Frequently Bought Together Bundle */}
               <div className="pt-2">
                 <FrequentlyBoughtTogether currentProduct={product} />
-              </div>
-
-              {/* Customer Reviews List */}
-              <div className="pt-2">
-                <ProductReviewsList productName={product.name} />
               </div>
             </div>
           </div>
