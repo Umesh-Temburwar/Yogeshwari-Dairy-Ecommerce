@@ -89,10 +89,6 @@ export const WishlistPage: React.FC = () => {
                     <div className="space-y-1 min-w-0">
                       <h3 className="font-bold text-sm text-slate-900 truncate">{p.name}</h3>
                       <div className="flex items-center gap-2 text-xs">
-                        <span className="bg-[#0C831F] text-white text-[10px] font-bold px-1.5 py-0.2 rounded-md">
-                          {p.rating ? p.rating.toFixed(1) : '4.5'} ★
-                        </span>
-                        <span className="text-slate-400">({p.ratingCount || 48})</span>
                         <PureAssuredBadge />
                       </div>
                       <div className="flex items-baseline gap-2">
