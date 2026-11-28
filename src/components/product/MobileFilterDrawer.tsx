@@ -24,11 +24,10 @@ export const MobileFilterDrawer: React.FC<MobileFilterDrawerProps> = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isSortOpen, setIsSortOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<'price' | 'brand' | 'ratings' | 'discount'>('price');
+  const [activeTab, setActiveTab] = useState<'price' | 'brand' | 'discount'>('price');
 
   const activeFilterCount =
     facets.selectedBrands.length +
-    (facets.minRating ? 1 : 0) +
     (facets.minDiscount ? 1 : 0) +
     (facets.priceRange[0] > 0 || facets.priceRange[1] < 2000 ? 1 : 0) +
     (facets.fastDeliveryOnly ? 1 : 0);
@@ -151,7 +150,6 @@ export const MobileFilterDrawer: React.FC<MobileFilterDrawerProps> = ({
                 {[
                   { key: 'price', label: 'Price' },
                   { key: 'brand', label: 'Brand' },
-                  { key: 'ratings', label: 'Ratings' },
                   { key: 'discount', label: 'Discount' },
                 ].map((t) => (
                   <button
@@ -226,31 +224,6 @@ export const MobileFilterDrawer: React.FC<MobileFilterDrawerProps> = ({
                           </label>
                         );
                       })}
-                  </div>
-                )}
-
-                {activeTab === 'ratings' && (
-                  <div className="space-y-2">
-                    {[4, 3].map((star) => (
-                      <button
-                        key={star}
-                        type="button"
-                        onClick={() =>
-                          onUpdateFacets((prev) => ({
-                            ...prev,
-                            minRating: prev.minRating === star ? null : star,
-                          }))
-                        }
-                        className={`w-full py-2.5 px-3 rounded-xl text-left border flex items-center justify-between transition-colors ${
-                          facets.minRating === star
-                            ? 'bg-emerald-50 border-emerald-600 text-emerald-900 font-bold'
-                            : 'border-slate-200 text-slate-700'
-                        }`}
-                      >
-                        <span>{star}★ &amp; above</span>
-                        {facets.minRating === star && <Check className="w-4 h-4 text-emerald-700" />}
-                      </button>
-                    ))}
                   </div>
                 )}
 
