@@ -26,11 +26,11 @@ import { PureAssuredBadge } from '@/components/product/PureAssuredBadge';
 import { PurityAssuranceModal } from '@/components/product/PurityAssuranceModal';
 import { ProductSpecificationsTable } from '@/components/product/ProductSpecificationsTable';
 import { FrequentlyBoughtTogether } from '@/components/product/FrequentlyBoughtTogether';
-import { ProductCard } from '@/components/product/ProductCard';
 import { BlinkitDairyNutritionTable } from '@/components/product/BlinkitDairyNutritionTable';
 import { BlinkitShelfLifeAccordion } from '@/components/product/BlinkitShelfLifeAccordion';
 import { FarmSourceTransparency } from '@/components/product/FarmSourceTransparency';
 import { WhatsAppShareBanner } from '@/components/product/WhatsAppShareBanner';
+import { RelatedProductsRail } from '@/components/product/RelatedProductsRail';
 
 export const ProductDetailPage: React.FC = () => {
   const { productId } = useParams<{ productId: string }>();
@@ -461,37 +461,12 @@ export const ProductDetailPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Similar / More Products in This Category Rail */}
-        {similarProducts.length > 0 && (
-          <section className="bg-white rounded-3xl border border-slate-100 p-4 sm:p-6 shadow-xs">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">
-                More in {product.category || 'Dairy'}
-              </h2>
-              <Link
-                to="/"
-                className="text-xs font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-0.5"
-              >
-                <span>View all</span>
-                <ChevronRight className="w-4 h-4" />
-              </Link>
-            </div>
-
-            <div className="flex items-stretch gap-3 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory py-1 px-1">
-              {similarProducts.map((p) => (
-                <div
-                  key={p.id}
-                  className="w-[144px] sm:w-[160px] snap-start shrink-0 flex"
-                >
-                  <ProductCard
-                    product={p}
-                    onOpenDetails={(selected) => navigate(`/product/${selected.id}`)}
-                  />
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
+        {/* Ranked Related Products Rail */}
+        <RelatedProductsRail
+          currentProduct={product}
+          allProducts={similarProducts}
+          onOpenDetails={(selected) => navigate(`/product/${selected.id}`)}
+        />
       </main>
 
       {/* Mobile Sticky Bottom Action Bar (Thumb-Friendly Checkout) */}
