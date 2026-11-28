@@ -30,13 +30,15 @@
     @apply bg-[#FB641B] hover:bg-[#E05510] text-white font-bold rounded-xs shadow-xs transition-colors duration-150 flex items-center justify-center;
   }
 
-  .fk-rating-pill {
-    @apply inline-flex items-center gap-0.5 bg-[#388E3C] text-white text-[11px] font-bold px-1.5 py-0.5 rounded-xs leading-none shadow-2xs;
-  }
-
   .fk-price-discount {
     @apply text-[#388E3C] font-semibold text-xs;
   }
+}
+
+/* Blinkit Emerald Keyboard Navigation Focus Rings (WCAG 2.1 AA) */
+:focus-visible {
+  outline: 2px solid #0C831F;
+  outline-offset: 2px;
 }
 
 /* Custom smooth horizontal scrollbar */
