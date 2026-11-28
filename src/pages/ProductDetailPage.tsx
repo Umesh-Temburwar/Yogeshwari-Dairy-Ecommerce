@@ -23,6 +23,7 @@ import { triggerHaptic } from '@/utils/haptics';
 import { shareProductOnWhatsApp } from '@/utils/whatsapp';
 import { DELIVERY_ETA_TEXT } from '@/constants/delivery';
 import { PureAssuredBadge } from '@/components/product/PureAssuredBadge';
+import { PurityAssuranceModal } from '@/components/product/PurityAssuranceModal';
 import { ProductSpecificationsTable } from '@/components/product/ProductSpecificationsTable';
 import { FrequentlyBoughtTogether } from '@/components/product/FrequentlyBoughtTogether';
 import { ProductCard } from '@/components/product/ProductCard';
@@ -38,6 +39,7 @@ export const ProductDetailPage: React.FC = () => {
   const [similarProducts, setSimilarProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [isPurityModalOpen, setIsPurityModalOpen] = useState(false);
 
   const { getItemQuantity, addItem, updateQuantity, openCartDrawer } = useCartStore();
   const { isInWishlist, toggleWishlist } = useWishlistStore();
@@ -350,9 +352,19 @@ export const ProductDetailPage: React.FC = () => {
                 )}
               </div>
 
-              {/* Purity Guarantee Badge */}
+              {/* Purity Guarantee Badge & Lab Test Modal Trigger */}
               <div className="flex items-center gap-2.5 flex-wrap">
                 <PureAssuredBadge />
+                <button
+                  type="button"
+                  onClick={() => {
+                    triggerHaptic('light');
+                    setIsPurityModalOpen(true);
+                  }}
+                  className="text-xs font-bold text-emerald-800 hover:text-emerald-950 underline flex items-center gap-1 cursor-pointer"
+                >
+                  <span>View Lab Test & Purity Report</span>
+                </button>
               </div>
 
               {/* Price & Savings Display */}
@@ -536,6 +548,11 @@ export const ProductDetailPage: React.FC = () => {
           )}
         </div>
       </div>
+
+      <PurityAssuranceModal
+        isOpen={isPurityModalOpen}
+        onClose={() => setIsPurityModalOpen(false)}
+      />
     </div>
   );
 };
