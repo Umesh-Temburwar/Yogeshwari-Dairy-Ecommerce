@@ -131,6 +131,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
             <input
               type="text"
+              role="searchbox"
+              aria-autocomplete="list"
+              aria-expanded={isSuggestOpen}
+              aria-controls="search-autosuggest-desktop"
               value={searchQuery}
               onFocus={() => setIsSuggestOpen(true)}
               onChange={(e) => onSearchChange(e.target.value)}
@@ -288,6 +292,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
           <input
             type="text"
+            role="searchbox"
+            aria-autocomplete="list"
+            aria-expanded={isSuggestOpen}
+            aria-controls="search-autosuggest-mobile"
             value={searchQuery}
             onFocus={() => setIsSuggestOpen(true)}
             onChange={(e) => onSearchChange(e.target.value)}
