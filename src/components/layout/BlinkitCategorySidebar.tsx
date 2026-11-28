@@ -14,7 +14,10 @@ export const BlinkitCategorySidebar: React.FC<BlinkitCategorySidebarProps> = ({
   onSelectCategory,
 }) => {
   return (
-    <aside className="w-[70px] xs:w-20 sm:w-24 lg:w-60 shrink-0 self-start sticky top-[108px] z-20">
+    <aside
+      className="w-[70px] xs:w-20 sm:w-24 lg:w-60 shrink-0 self-start sticky top-[108px] z-20"
+      aria-label="Dairy product categories"
+    >
       <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
         {/* Sidebar Header (Hidden on mobile screens to save space) */}
         <div className="hidden lg:flex px-4 py-3 bg-gradient-to-r from-emerald-50 via-teal-50 to-green-50 border-b border-emerald-100 items-center justify-between">
@@ -32,14 +35,22 @@ export const BlinkitCategorySidebar: React.FC<BlinkitCategorySidebarProps> = ({
           </span>
         </div>
 
-        {/* Categories List (Vertical snap list) */}
-        <div className="p-1 sm:p-1.5 space-y-1 max-h-[calc(100vh-140px)] overflow-y-auto no-scrollbar">
+        {/* Categories List (Vertical snap list with roving tabIndex) */}
+        <div
+          role="tablist"
+          aria-label="Category tabs"
+          className="p-1 sm:p-1.5 space-y-1 max-h-[calc(100vh-140px)] overflow-y-auto no-scrollbar"
+        >
           {categories.map((cat) => {
             const isSelected = selectedCategory === cat.slug;
             return (
               <button
                 key={cat.id}
                 type="button"
+                role="tab"
+                aria-selected={isSelected}
+                tabIndex={isSelected ? 0 : -1}
+                aria-controls="category-products-view"
                 onClick={() => {
                   triggerHaptic('light');
                   onSelectCategory(cat.slug);
