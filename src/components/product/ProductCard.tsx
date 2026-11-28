@@ -11,6 +11,8 @@ import { PureAssuredBadge } from './PureAssuredBadge';
 import { BlinkitEtaBadge } from './BlinkitEtaBadge';
 import { BlinkitColdChainBadge } from './BlinkitColdChainBadge';
 import { BlinkitDiscountRibbon } from './BlinkitDiscountRibbon';
+import { AuthenticFreshnessTag } from './AuthenticFreshnessTag';
+import { FarmerDirectBadge } from './FarmerDirectBadge';
 
 export interface ProductCardProps {
   product: Product;
@@ -157,9 +159,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
           {product.name}
         </h4>
 
-        {/* Pure Assured Seal */}
-        <div className="flex items-center gap-1 sm:gap-1.5 mt-1">
+        {/* Pure Assured & Authentic Freshness Seals */}
+        <div className="flex items-center gap-1 sm:gap-1.5 mt-1 flex-wrap">
           <PureAssuredBadge />
+          {product.isFreshToday ? (
+            <AuthenticFreshnessTag batchText={product.isMorningBatch ? 'Morning Batch' : 'Fresh Today'} />
+          ) : (
+            <FarmerDirectBadge />
+          )}
         </div>
 
         {/* Pack Size / Unit & Clickable Brand Chip */}
