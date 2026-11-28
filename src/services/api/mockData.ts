@@ -101,7 +101,7 @@ export const MOCK_PRODUCTS: Product[] = [
     isColdChain: true,
     isMorningBatch: true,
     deliveryEtaMins: 10,
-    tags: ['Fresh', 'Cow Milk', 'Morning Essential'],
+    tags: ['Fresh', 'Cow Milk', 'Morning Essential', 'Vegetarian', 'Gluten-Free'],
   },
   {
     id: 'yd-milk-cow-1000',
@@ -223,7 +223,7 @@ export const MOCK_PRODUCTS: Product[] = [
     shelfLife: '3-4 Days (Keep submerged in cold water)',
     fatContent: 'Min 50% FDM (Fat in Dry Matter)',
     storageInfo: 'Submerge in clean water inside refrigerator and change water daily',
-    tags: ['High Protein', 'Freshly Cut', 'Melt in Mouth'],
+    tags: ['High Protein', 'Freshly Cut', 'Melt in Mouth', 'Vegetarian', 'Gluten-Free'],
   },
   {
     id: 'yd-paneer-500',
@@ -314,7 +314,7 @@ export const MOCK_PRODUCTS: Product[] = [
     isFreshToday: true,
     shelfLife: '4 Days (Keep cold)',
     storageInfo: 'Keep refrigerated at 4°C',
-    tags: ['Probiotic', 'Thick Set', 'Daily Lunch'],
+    tags: ['Probiotic', 'Thick Set', 'Daily Lunch', 'Vegetarian', 'Gluten-Free'],
   },
   {
     id: 'yd-dahi-1000',
@@ -422,7 +422,7 @@ export const MOCK_PRODUCTS: Product[] = [
     isFreshToday: false,
     shelfLife: '9 Months at room temperature',
     storageInfo: 'Store in a cool dry place, keep airtight',
-    tags: ['Bilona Method', 'Danedar Golden', 'Ayurvedic'],
+    tags: ['Bilona Method', 'Danedar Golden', 'Ayurvedic', 'Vegetarian', 'Gluten-Free'],
   },
   {
     id: 'yd-ghee-cow-1000',
