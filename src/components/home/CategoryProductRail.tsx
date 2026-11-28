@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState, useMemo } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { Product } from '@/types/ecommerce';
 import { ProductCard } from '@/components/product/ProductCard';
+import { SubcategoryTabs } from '@/components/category/SubcategoryTabs';
 import { triggerHaptic } from '@/utils/haptics';
 
 export interface CategoryRailGroup {
@@ -21,6 +22,25 @@ interface CategoryProductRailProps {
 
 export const CategoryProductRail: React.FC<CategoryProductRailProps> = React.memo(
   ({ group, onSelectCategory, onOpenDetails }) => {
+    const [selectedVariety, setSelectedVariety] = useState<string>('all');
+
+    const visibleItems = useMemo(() => {
+      if (group.slug !== 'milk-cream' || selectedVariety === 'all') {
+        return group.items;
+      }
+      const regexMap: Record<string, RegExp> = {
+        cow: /cow|गाय|gai/i,
+        buffalo: /buffalo|म्हैस|mhais/i,
+        a2: /a2|gir|गीर/i,
+        toned: /toned|low.?fat|टोन्ड/i,
+      };
+      const reg = regexMap[selectedVariety];
+      if (!reg) return group.items;
+      return group.items.filter(
+        (p) => reg.test(p.name) || (p.tags && p.tags.some((t) => reg.test(t)))
+      );
+    }, [group.slug, group.items, selectedVariety]);
+
     return (
       <section
         id={`category-section-${group.slug}`}
@@ -74,9 +94,19 @@ export const CategoryProductRail: React.FC<CategoryProductRailProps> = React.mem
           </button>
         </div>
 
+        {/* Subcategory variety tabs for milk & cream rail */}
+        {group.slug === 'milk-cream' && (
+          <div className="mb-2 px-1">
+            <SubcategoryTabs
+              selectedVariety={selectedVariety}
+              onSelectVariety={setSelectedVariety}
+            />
+          </div>
+        )}
+
         {/* Horizontally scrollable snap row of compact cards (~140px on mobile) */}
         <div className="flex items-stretch gap-2 sm:gap-3 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory py-0.5 px-0.5">
-          {group.items.map((prod) => (
+          {visibleItems.map((prod) => (
             <div
               key={prod.id}
               className="w-[136px] xs:w-[144px] sm:w-[160px] snap-start shrink-0 flex"
