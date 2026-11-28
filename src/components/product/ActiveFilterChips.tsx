@@ -30,17 +30,6 @@ export const ActiveFilterChips: React.FC<ActiveFilterChipsProps> = ({
     });
   });
 
-  // Rating
-  if (facets.minRating !== null) {
-    chips.push({
-      id: 'rating',
-      label: `${facets.minRating}★ & above`,
-      onRemove: () => {
-        onUpdateFacets((prev) => ({ ...prev, minRating: null }));
-      },
-    });
-  }
-
   // Discount
   if (facets.minDiscount !== null) {
     chips.push({

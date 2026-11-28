@@ -9,7 +9,7 @@ export type SortOption =
 
 export interface FilterFacets {
   priceRange: [number, number];
-  minRating: number | null; // 4 for 4★ & above, 3 for 3★ & above
+  minRating?: number | null; // deprecated - dairy freshness prioritized
   minDiscount: number | null; // 10 for 10%+, 20 for 20%+, 30 for 30%+
   selectedBrands: string[];
   inStockOnly: boolean;
