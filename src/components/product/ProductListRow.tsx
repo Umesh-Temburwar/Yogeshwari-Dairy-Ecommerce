@@ -62,13 +62,6 @@ export const ProductListRow: React.FC<ProductListRowProps> = ({
           </h4>
 
           <div className="flex items-center gap-2">
-            <div className="inline-flex items-center gap-0.5 bg-[#388E3C] text-white text-[10px] font-bold px-1.5 py-0.2 rounded-xs">
-              <span>{product.rating ? product.rating.toFixed(1) : '4.5'}</span>
-              <span>★</span>
-            </div>
-            <span className="text-xs text-slate-400 font-medium">
-              ({product.ratingCount || 56} Ratings &amp; Reviews)
-            </span>
             <PureAssuredBadge />
           </div>
 
