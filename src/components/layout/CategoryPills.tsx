@@ -51,6 +51,7 @@ export const CategoryPills: React.FC<CategoryPillsProps> = ({
                       src={cat.imageUrl}
                       alt={cat.name}
                       loading="lazy"
+                      decoding="async"
                       width={64}
                       height={64}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
