@@ -16,9 +16,9 @@ describe('PRODUCT CARD FLIPKART PRICING & BADGES SUITE', () => {
     expect(shouldShowScarcity(0)).toBe(false);
   });
 
-  it('formats rating display cleanly with 1 decimal place', () => {
-    const rating = 4.3499;
-    expect(rating.toFixed(1)).toBe('4.3');
+  it('formats milk fat percentage display cleanly with 1 decimal place', () => {
+    const fatPercent = 3.5499;
+    expect(fatPercent.toFixed(1)).toBe('3.5');
   });
 
   it('validates 15-minute express local delivery promise threshold', () => {

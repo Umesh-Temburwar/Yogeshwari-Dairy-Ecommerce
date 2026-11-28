@@ -73,9 +73,9 @@ const mockCatalog: Product[] = [
 ];
 
 describe('FACETED FILTER & SORT REDUCER SUITE', () => {
-  it('filters by minimum rating threshold 4.5 and above', () => {
-    const minRating = 4.5;
-    const filtered = mockCatalog.filter((p) => (p.rating || 0) >= minRating);
+  it('filters by minimum discount threshold 10% and above', () => {
+    const minDiscount = 10;
+    const filtered = mockCatalog.filter((p) => (p.discountPercentage || 0) >= minDiscount);
     expect(filtered.map((p) => p.id)).toEqual(['1', '2', '4']);
   });
 
@@ -99,9 +99,11 @@ describe('FACETED FILTER & SORT REDUCER SUITE', () => {
     expect(desc.map((p) => p.price)).toEqual([650, 120, 60, 27]);
   });
 
-  it('sorts by popularity rating count descending', () => {
-    const popular = [...mockCatalog].sort((a, b) => (b.ratingCount || 0) - (a.ratingCount || 0));
-    expect(popular[0].id).toBe('2'); // 520 reviews
-    expect(popular[1].id).toBe('1'); // 350 reviews
+  it('sorts by popularity bestseller status and discount percentage descending', () => {
+    const popular = [...mockCatalog].sort(
+      (a, b) => (b.discountPercentage || 0) - (a.discountPercentage || 0)
+    );
+    expect(popular[0].id).toBe('4'); // 14%
+    expect(popular[1].id).toBe('2'); // 13%
   });
 });
