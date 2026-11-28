@@ -391,6 +391,13 @@ export const HomePage: React.FC<HomePageProps> = ({ searchQuery, onClearSearch }
         selectedCategory={selectedCategory}
         onSelectCategory={(slug) => {
           setSelectedCategory(slug);
+          if (isHomeView && slug !== 'all') {
+            const el = document.getElementById(`category-section-${slug}`);
+            if (el) {
+              el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              return;
+            }
+          }
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
       />
