@@ -17,6 +17,7 @@ import { useStoreStatusStore } from '@/store/storeStatusStore';
 import { PureAssuredBadge } from './PureAssuredBadge';
 import { ProductSpecificationsTable } from './ProductSpecificationsTable';
 import { FrequentlyBoughtTogether } from './FrequentlyBoughtTogether';
+import { FarmSourceTransparency } from './FarmSourceTransparency';
 import { shareProductOnWhatsApp } from '@/utils/whatsapp';
 
 interface ProductDetailModalProps {
@@ -229,6 +230,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                 <li>Rich in natural calcium, protein and vitamins</li>
                 <li>Free from artificial preservatives or adulterants</li>
               </ul>
+            </div>
+
+            {/* Farm Source & Purity Transparency */}
+            <div className="pt-2">
+              <FarmSourceTransparency />
             </div>
 
             {/* Specifications Table */}
