@@ -157,16 +157,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
           {product.name}
         </h4>
 
-        {/* Blinkit Rating Pill & Pure Assured Seal */}
-        <div className="flex items-center gap-1 sm:gap-1.5 mt-1 flex-wrap">
-          <div className="inline-flex items-center gap-0.5 bg-[#0C831F] text-white text-[9.5px] sm:text-[10px] font-bold px-1.5 py-0.2 rounded-md leading-none shrink-0">
-            <span>{product.rating ? product.rating.toFixed(1) : '4.5'}</span>
-            <span className="text-[8.5px] sm:text-[9px]">★</span>
-          </div>
-          <span className="text-[9.5px] sm:text-[10px] text-slate-400 font-medium shrink-0">
-            ({product.ratingCount || 42})
-          </span>
-          <PureAssuredBadge className="hidden sm:inline-flex ml-auto shrink-0" />
+        {/* Pure Assured Seal */}
+        <div className="flex items-center gap-1 sm:gap-1.5 mt-1">
+          <PureAssuredBadge />
         </div>
 
         {/* Pack Size / Unit & Clickable Brand Chip */}
