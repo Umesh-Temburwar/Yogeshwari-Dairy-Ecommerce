@@ -22,7 +22,6 @@ export const ProductFiltersSidebar: React.FC<ProductFiltersSidebarProps> = ({
 }) => {
   const [openSections, setOpenSections] = useState({
     price: true,
-    ratings: true,
     discount: true,
     brand: true,
     availability: true,
@@ -36,7 +35,6 @@ export const ProductFiltersSidebar: React.FC<ProductFiltersSidebarProps> = ({
 
   const hasActiveFilters =
     facets.selectedBrands.length > 0 ||
-    facets.minRating !== null ||
     facets.minDiscount !== null ||
     facets.priceRange[0] > 0 ||
     facets.priceRange[1] < 2000 ||
@@ -113,52 +111,7 @@ export const ProductFiltersSidebar: React.FC<ProductFiltersSidebarProps> = ({
         )}
       </div>
 
-      {/* 2. CUSTOMER RATINGS SECTION */}
-      <div className="border-b border-slate-200">
-        <button
-          type="button"
-          onClick={() => toggleSection('ratings')}
-          className="w-full flex items-center justify-between p-3.5 hover:bg-slate-50 text-left font-bold text-slate-800 uppercase tracking-wider text-[11px]"
-        >
-          <span>Customer Ratings</span>
-          {openSections.ratings ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
-        </button>
-
-        {openSections.ratings && (
-          <div className="px-3.5 pb-3.5 space-y-2">
-            {[4, 3].map((star) => {
-              const isChecked = facets.minRating === star;
-              return (
-                <label
-                  key={star}
-                  className="flex items-center gap-2.5 cursor-pointer text-slate-700 hover:text-slate-900"
-                >
-                  <input
-                    type="checkbox"
-                    checked={isChecked}
-                    onChange={() => {
-                      triggerHaptic('light');
-                      onUpdateFacets((prev) => ({
-                        ...prev,
-                        minRating: isChecked ? null : star,
-                      }));
-                    }}
-                    className="w-4 h-4 rounded-xs border-slate-300 text-[#2874F0] focus:ring-blue-500"
-                  />
-                  <div className="flex items-center gap-1.5 font-medium">
-                    <span className="flex items-center gap-0.5 bg-[#388E3C] text-white text-[10px] font-bold px-1.5 py-0.2 rounded-xs">
-                      {star}★
-                    </span>
-                    <span>&amp; above</span>
-                  </div>
-                </label>
-              );
-            })}
-          </div>
-        )}
-      </div>
-
-      {/* 3. DISCOUNT SECTION */}
+      {/* 2. DISCOUNT SECTION */}
       <div className="border-b border-slate-200">
         <button
           type="button"
