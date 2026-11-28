@@ -24,6 +24,7 @@ import { ecommerceApi } from '@/services/api';
 import { Order } from '@/types/ecommerce';
 import { checkDeliveryServiceability } from '@/utils/geoService';
 import { DELIVERY_ETA_TEXT } from '@/constants/delivery';
+import { ExpressDeliveryCountdown } from './ExpressDeliveryCountdown';
 import {
   validateCustomerName,
   validateIndianMobile,
@@ -286,6 +287,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 </div>
               </div>
             )}
+
+            {/* Express Delivery Batch Countdown */}
+            <ExpressDeliveryCountdown />
 
             {/* Free Delivery Goal Tracker */}
             <div className="bg-brand-slate-bg border border-brand-slate-border rounded-2xl p-3">
