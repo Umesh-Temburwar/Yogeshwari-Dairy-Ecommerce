@@ -7,6 +7,7 @@ import { useStoreStatusStore } from '@/store/storeStatusStore';
 import { formatPrice } from '@/utils/formatters';
 import { triggerHaptic } from '@/utils/haptics';
 import { PureAssuredBadge } from './PureAssuredBadge';
+import { OptimizedImage } from '@/components/common/OptimizedImage';
 
 interface ProductListRowProps {
   product: Product;
@@ -33,9 +34,11 @@ export const ProductListRow: React.FC<ProductListRowProps> = ({
       <div className="flex items-center gap-4 flex-1 min-w-0">
         {/* Product Image */}
         <div className="w-24 h-24 sm:w-28 sm:h-28 bg-slate-50 rounded-xs overflow-hidden shrink-0 relative p-2 flex items-center justify-center">
-          <img
+          <OptimizedImage
             src={product.imageUrl}
             alt={product.name}
+            width={112}
+            height={112}
             className="w-full h-full object-contain group-hover:scale-105 transition-transform"
           />
           <button
