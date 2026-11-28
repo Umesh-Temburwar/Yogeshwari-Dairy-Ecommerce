@@ -45,11 +45,27 @@ export const BlinkitSearchProductPreview: React.FC<BlinkitSearchProductPreviewPr
             </h5>
             <div className="flex items-center gap-2 mt-0.5 text-[11px] text-slate-500">
               <span className="font-extrabold text-slate-900">{formatBlinkitPrice(prod.price)}</span>
+              {prod.mrp > prod.price && (
+                <span className="text-[10px] text-slate-400 line-through">
+                  {formatBlinkitPrice(prod.mrp)}
+                </span>
+              )}
+              {prod.discountPercentage && prod.discountPercentage > 0 && (
+                <span className="text-[9.5px] font-bold text-emerald-700 bg-emerald-50 px-1 rounded">
+                  {prod.discountPercentage}% OFF
+                </span>
+              )}
               <span>•</span>
               <span className="truncate">{prod.packSize}</span>
             </div>
           </div>
-          <BlinkitEtaBadge mins={10} size="sm" />
+          {prod.inStock ? (
+            <BlinkitEtaBadge mins={prod.deliveryEtaMins || 10} size="sm" />
+          ) : (
+            <span className="text-[10px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md">
+              Out of stock
+            </span>
+          )}
         </div>
       ))}
     </div>
