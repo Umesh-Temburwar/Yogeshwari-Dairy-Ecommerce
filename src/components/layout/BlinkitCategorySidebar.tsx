@@ -84,6 +84,11 @@ export const BlinkitCategorySidebar: React.FC<BlinkitCategorySidebarProps> = ({
                         {cat.icon || '🥛'}
                       </div>
                     )}
+                    {cat.count > 0 && (
+                      <span className="lg:hidden absolute bottom-0.5 right-0.5 bg-slate-900/80 text-white text-[8px] font-black px-1 rounded-sm leading-none backdrop-blur-2xs">
+                        {cat.count}
+                      </span>
+                    )}
                   </div>
 
                   <div className="truncate w-full lg:w-auto">
