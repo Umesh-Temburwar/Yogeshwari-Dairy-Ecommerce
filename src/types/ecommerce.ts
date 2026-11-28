@@ -13,8 +13,6 @@ export interface Product {
   imageUrl: string;
   inStock: boolean;
   stockQuantity: number;
-  rating?: number;
-  ratingCount?: number;
   isBestseller?: boolean;
   isFreshToday?: boolean;
   shelfLife?: string;

@@ -22,16 +22,6 @@ export interface WishlistItem {
   product: Product;
 }
 
-export interface ProductReview {
-  id: string;
-  author: string;
-  rating: number;
-  title: string;
-  comment: string;
-  date: string;
-  verifiedPurchase: boolean;
-}
-
 export interface BankOffer {
   id: string;
   bank: string;

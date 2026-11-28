@@ -85,9 +85,6 @@ function sanitizeDbProduct(row: any): Product {
     }
   }
 
-  // Real ratings only - do NOT display fake 4.8 / 140 reviews
-  const realRating = row.rating ? Number(row.rating) : undefined;
-  const realRatingCount = row.rating_count ? Number(row.rating_count) : realRating ? 1 : undefined;
   const brandName = getProductBrand({ brand: row.brand, name: row.name });
 
   return {
@@ -106,8 +103,6 @@ function sanitizeDbProduct(row: any): Product {
     imageUrl: row.image_url || getFallbackImage(categoryStr, row.name),
     inStock: stockQuantity > 0,
     stockQuantity,
-    rating: realRating,
-    ratingCount: realRatingCount,
     isFreshToday: true,
     tags: [categoryStr, brandName, 'Fresh Dairy'],
     mfgDate,

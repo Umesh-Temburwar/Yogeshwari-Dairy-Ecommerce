@@ -16,6 +16,7 @@ describe('PURITY MODAL & RELATED PRODUCTS RECOMMENDATION SUITE', () => {
       imageUrl: '',
       description: '',
       packSize: '500ml',
+      unit: 'pack',
     },
     {
       id: 'p2',
@@ -30,6 +31,7 @@ describe('PURITY MODAL & RELATED PRODUCTS RECOMMENDATION SUITE', () => {
       imageUrl: '',
       description: '',
       packSize: '1L',
+      unit: 'pack',
     },
     {
       id: 'p3',
@@ -44,6 +46,7 @@ describe('PURITY MODAL & RELATED PRODUCTS RECOMMENDATION SUITE', () => {
       imageUrl: '',
       description: '',
       packSize: '500ml',
+      unit: 'pack',
     },
     {
       id: 'p4',
@@ -58,6 +61,7 @@ describe('PURITY MODAL & RELATED PRODUCTS RECOMMENDATION SUITE', () => {
       imageUrl: '',
       description: '',
       packSize: '200g',
+      unit: 'pack',
     },
     {
       id: 'p5',
@@ -72,6 +76,7 @@ describe('PURITY MODAL & RELATED PRODUCTS RECOMMENDATION SUITE', () => {
       imageUrl: '',
       description: '',
       packSize: '500ml',
+      unit: 'pack',
     },
   ];
 
