@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { SlidersHorizontal, ArrowUpDown, X, Check } from 'lucide-react';
 import { FilterFacets, SortOption } from '@/types/flipkart';
 import { triggerHaptic } from '@/utils/haptics';
+import { PriceRangePresets } from './PriceRangePresets';
 
 interface MobileFilterDrawerProps {
   facets: FilterFacets;
@@ -170,29 +171,13 @@ export const MobileFilterDrawer: React.FC<MobileFilterDrawerProps> = ({
               {/* Right Content */}
               <div className="w-2/3 p-3 overflow-y-auto text-xs space-y-2">
                 {activeTab === 'price' && (
-                  <div className="space-y-1.5">
-                    {[
-                      { label: 'All', min: 0, max: 2000 },
-                      { label: 'Under ₹100', min: 0, max: 100 },
-                      { label: '₹100 - ₹250', min: 100, max: 250 },
-                      { label: '₹250 - ₹500', min: 250, max: 500 },
-                      { label: 'Above ₹500', min: 500, max: 2000 },
-                    ].map((b) => (
-                      <button
-                        key={b.label}
-                        type="button"
-                        onClick={() =>
-                          onUpdateFacets((prev) => ({ ...prev, priceRange: [b.min, b.max] }))
-                        }
-                        className={`w-full py-2.5 px-3 rounded-xl text-left border transition-colors ${
-                          facets.priceRange[0] === b.min && facets.priceRange[1] === b.max
-                            ? 'bg-emerald-50 border-emerald-600 text-emerald-900 font-bold'
-                            : 'border-slate-200 text-slate-700'
-                        }`}
-                      >
-                        {b.label}
-                      </button>
-                    ))}
+                  <div className="p-1">
+                    <PriceRangePresets
+                      currentRange={facets.priceRange}
+                      onSelectRange={(range) => {
+                        onUpdateFacets((prev) => ({ ...prev, priceRange: range }));
+                      }}
+                    />
                   </div>
                 )}
 
