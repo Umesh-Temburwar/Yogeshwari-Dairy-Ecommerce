@@ -56,9 +56,20 @@ export const ActiveFilterChips: React.FC<ActiveFilterChipsProps> = ({
   if (facets.fastDeliveryOnly) {
     chips.push({
       id: 'fast-delivery',
-      label: '⚡ 15-min Express',
+      label: '⚡ 10-15m Express',
       onRemove: () => {
         onUpdateFacets((prev) => ({ ...prev, fastDeliveryOnly: false }));
+      },
+    });
+  }
+
+  // Stock Filter
+  if (!facets.inStockOnly) {
+    chips.push({
+      id: 'include-out-of-stock',
+      label: 'Including Out of Stock',
+      onRemove: () => {
+        onUpdateFacets((prev) => ({ ...prev, inStockOnly: true }));
       },
     });
   }
@@ -73,7 +84,7 @@ export const ActiveFilterChips: React.FC<ActiveFilterChipsProps> = ({
       {chips.map((chip) => (
         <span
           key={chip.id}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white border border-[#2874F0] text-[#2874F0] rounded-xs text-xs font-semibold shadow-2xs"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-emerald-50/80 border border-emerald-500/80 text-emerald-900 rounded-lg text-xs font-semibold shadow-2xs"
         >
           <span>{chip.label}</span>
           <button
@@ -82,7 +93,7 @@ export const ActiveFilterChips: React.FC<ActiveFilterChipsProps> = ({
               triggerHaptic('light');
               chip.onRemove();
             }}
-            className="text-[#2874F0] hover:text-rose-600 cursor-pointer"
+            className="text-emerald-700 hover:text-rose-600 cursor-pointer"
             aria-label={`Remove filter ${chip.label}`}
           >
             <X className="w-3.5 h-3.5" />
