@@ -15,6 +15,10 @@ Customer-facing quick-commerce web application for **Yogeshwari Dairy Products**
 - **🧾 Itemized Bill Breakdown:** Transparent breakdown with Handling Fee (₹2), Delivery Partner Tip selector (₹10/₹20/₹30/₹50), Free Delivery Progress Bar, and total savings pill.
 - **🛵 4-Stage Live Order Tracker:** `Order Confirmed` → `Packed & Chilled` → `Out for Delivery` → `Delivered` with direct Rider Call action.
 - **🌿 Freshness Guarantee & Hassle-Free Returns:** Instant replacement or UPI photo-refund for any damaged dairy pouch.
+- **🛡️ 100% Genuine Dairy Trust Signals (No Fake Ratings):** Zero fake star ratings or artificial review counts. Replaced with authentic lab-tested badges (Lactometer 28-30 LR, Gerber fat tests), daily milking batch timestamps, and direct local farmer sourcing transparency.
+- **🔍 Intelligent Bilingual Search Engine:** Advanced dairy search engine supporting Marathi script queries (`दूध`, `तूप`, `पनीर`), phonetic transliteration normalization (`doodh`, `panir`), fuzzy typo tolerance, token scoring, and recent search history.
+- **⚡ High-Performance Filtering Pipeline:** Quick price presets (Under ₹50, ₹50-₹100, ₹100-₹250, ₹250+), subcategory variety tabs (Cow, Buffalo, A2, Toned), and instant brand cascading drill-downs.
+- **🚀 Web Performance & A11y:** `OptimizedImage` with blurred skeleton placeholders, throttled scroll handlers with `requestAnimationFrame`, memoized category rails with `content-visibility: auto`, and WCAG 2.1 AA focus rings and 44px touch targets.
 - **🔐 MongoDB Atlas Authentication:** Secure Phone OTP and Email/Password authentication with JWT token management and guest fallback.
 
 ---
