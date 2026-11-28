@@ -30,6 +30,7 @@ import { ProductCard } from '@/components/product/ProductCard';
 import { BlinkitDairyNutritionTable } from '@/components/product/BlinkitDairyNutritionTable';
 import { BlinkitShelfLifeAccordion } from '@/components/product/BlinkitShelfLifeAccordion';
 import { FarmSourceTransparency } from '@/components/product/FarmSourceTransparency';
+import { WhatsAppShareBanner } from '@/components/product/WhatsAppShareBanner';
 
 export const ProductDetailPage: React.FC = () => {
   const { productId } = useParams<{ productId: string }>();
@@ -450,6 +451,11 @@ export const ProductDetailPage: React.FC = () => {
               {/* Frequently Bought Together Bundle */}
               <div className="pt-2">
                 <FrequentlyBoughtTogether currentProduct={product} />
+              </div>
+
+              {/* Localized WhatsApp Share Banner */}
+              <div className="pt-2">
+                <WhatsAppShareBanner product={product} />
               </div>
             </div>
           </div>
